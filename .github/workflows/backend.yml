@@ -1,0 +1,26 @@
+name: Backend CI
+
+on:
+  pull_request:
+    paths:
+      - 'go_chat_backend/**' 
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up Go
+        uses: actions/setup-go@v4
+        with:
+          go-version: '1.21'
+
+      - name: Install dependencies
+        run: cd go_chat_backend && go mod download
+
+      - name: Build
+        run: cd go_chat_backend && go build -v ./...
+
+      - name: Test
+        run: cd go_chat_backend && go test -v ./...
